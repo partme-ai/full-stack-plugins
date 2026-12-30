@@ -319,13 +319,13 @@
         "skills",
         "mcp"
       ],
-      "version": "0.2.3",
+      "version": "0.3.0",
       "description": "从登录到功能页的完整设计包：导航、页面契约、主题、可运行预览和视觉评审。",
-      "icon": "https://cdn.jsdelivr.net/gh/full-stack-plugins/ui-design-plugin@v0.2.3/assets/logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-stack-plugins/ui-design-plugin@v0.3.0/assets/logo.png",
       "interface": {
         "displayName": "UI（前端界面设计）",
         "shortDescription": "从登录到功能页的完整设计包：导航、页面契约、主题、可运行预览和视觉评审。",
-        "logo": "https://cdn.jsdelivr.net/gh/full-stack-plugins/ui-design-plugin@v0.2.3/assets/logo.png"
+        "logo": "https://cdn.jsdelivr.net/gh/full-stack-plugins/ui-design-plugin@v0.3.0/assets/logo.png"
       }
     }
   ],

@@ -29,11 +29,12 @@ def main():
                 continue
             if args.output.resolve() in file.resolve().parents:
                 continue
-            if file.name in {'connection.json', 'credentials.json'} or file.suffix in {'.pyc', '.exe', '.log'}:
+            if file.name in {'.DS_Store', 'connection.json', 'credentials.json'} or file.suffix in {'.pyc', '.exe', '.log'}:
                 continue
             info = zipfile.ZipInfo(relative.as_posix(), date_time=(2026, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
-            info.external_attr = (0o100644 << 16)
+            info.create_system = 3
+            info.external_attr = (0o100755 if file.stat().st_mode & 0o111 else 0o100644) << 16
             package.writestr(info, file.read_bytes())
     digest = hashlib.sha256(output.read_bytes()).hexdigest()
     output.with_suffix('.zip.sha256').write_text(digest + '  ' + output.name + '\n', encoding='utf-8')

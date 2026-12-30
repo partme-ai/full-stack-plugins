@@ -260,19 +260,19 @@
       "name": "ui-design",
       "title": "UI（前端界面设计）",
       "description": "从登录到功能页的完整设计包：导航、页面契约、主题、可运行预览和视觉评审。",
-      "icon": "https://cdn.jsdelivr.net/gh/full-stack-plugins/ui-design-plugin@v0.2.3/assets/logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-stack-plugins/ui-design-plugin@v0.3.0/assets/logo.png",
       "homepage": "https://github.com/full-stack-plugins/ui-design-plugin",
       "repository": {
         "url": "https://github.com/full-stack-plugins/ui-design-plugin"
       },
       "versions": [
         {
-          "version": "0.2.3",
-          "publishTimestamp": 1794390792,
+          "version": "0.3.0",
+          "publishTimestamp": 1798634179,
           "source": {
             "type": "git",
             "url": "https://github.com/full-stack-plugins/ui-design-plugin",
-            "commit": "d33900d7fb913b257b9e5904a67e9bac996059ae"
+            "commit": "3e7c9a1037c28c06b55ac4a3181b0936653ca210"
           }
         }
       ]

@@ -2,70 +2,20 @@
 
 > 功能契约、页面、主题、预览与视觉评审
 
-**版本**：0.2.0 · **许可证**：Apache-2.0 · **技能**：11 个
+**版本**：0.3.0 · **许可证**：Apache-2.0 · **技能**：12 个
 
 [English](README.en.md) · [安装](#安装) · [快速开始](#快速开始) · [项目结构](#项目结构)
 
-## 项目定位
+## 技能分工
 
-从登录到功能页的完整设计包：导航、页面契约、主题、可运行预览与视觉评审。
+`ui-design-use` 是插件入口。12 个完整技能来自 [design-skills v1.16.0](https://github.com/full-stack-skills/design-skills/releases/tag/v1.16.0)，均随包安装。基础设计流程无需 MCP 服务。
 
-本插件属于研发工具线，面向需要在真实仓库或真实服务上完成操作、并保留可核验结果的用户。
-
-## 一眼看懂
-
-```text
-仓库 / 服务 / 配置 / 请求
-        │
-        ▼
-UI（前端界面设计） 技能（检查 → 计划 → 执行 → 核验）
-        │
-        ├── MCP 服务
-        └── 固定 CLI / API
-        │
-        ▼
-变更结果 + 证据 + 回退路径
-```
-
-## 能力与边界
-
-| 能力 | 说明 | 边界 |
-|---|---|---|
-| 检查 | 读取当前状态与配置 | 不修改未授权目标 |
-| 计划 | 说明将执行的步骤与影响 | 高风险操作需明确确认 |
-| 执行 | 通过 MCP 或固定工具完成操作 | 不绕过权限与审计 |
-| 核验 | 回读结果、日志与状态 | 命令成功不等于目标达成 |
-| 恢复 | 保留回退路径与证据 | 不确定时不自动重放 |
-
-## 架构与核心流程
-
-```text
-宿主 / Agent
-   │  调用技能
-   ▼
-skills/ui-design-*  ──►  MCP 服务 / 固定 CLI
-                              │
-                              ▼
-                     目标系统 / 仓库
-                              │
-                              ▼
-                     回读、核验、报告
-```
-
-原则：
-
-1. 先只读检查，再计划，再执行。
-2. 明确目标、范围、凭据和回退方式。
-3. 执行后回读真实现场，不只看退出码。
-4. 不确定时停止并报告，不自动重试有副作用的操作。
-
-## 兼容性
-
-| 项目 | 状态 |
+| 任务 | 技能 |
 |---|---|
-| 宿主 | 支持 MCP 的宿主 |
-| 运行时 | 以插件清单与实际安装环境为准 |
-| 平台 | 以发行说明与目标系统为准 |
+| 需求规格、功能流程、导航和主题 | ui-design-spec、ui-design-feature、ui-design-nav、ui-design-theme |
+| 真实前端的框架和版本识别、DESIGN.md、令牌、截图与修复复验 | ui-design-system |
+| 界面、图片、多设备联动预览和评审 | ui-design-visual、ui-design-to-image、ui-design-preview、ui-design-review |
+| 延续已有设计和恢复工作 | ui-design-continuity、ui-design-harness |
 
 ## 安装
 
@@ -78,19 +28,15 @@ codex plugin add ui-design@full-stack-plugins
 
 ## 快速开始
 
-1. 确认目标、环境、权限和影响范围。
-2. 只读检查现状，记录基线。
-3. 执行一次有界变更。
-4. 回读目标状态、日志和关键指标。
-5. 保存证据；失败时按回退路径恢复。
+例如“检查订单列表在手机和平板上是否遮挡，保持项目原主题”。先读项目规范，再按实装框架检查。专项资料按显式目录、当前插件和用户安装目录查找，缺失时如实记录。需要恢复工作时，请使用项目内的绝对路径保存 Harness 状态。
 
-## 配置
+## 预览验证
 
-按插件文档配置 MCP 地址、认证方式和目标环境。不要把令牌、密码或私钥写入仓库。
+运行 `node scripts/verify_preview.cjs` 检查内置 React 案例。需 Python Playwright 和可用浏览器。可设置 `PYTHON_EXECUTABLE`、`BROWSER_EXECUTABLE_PATH` 或 `VISUAL_TEST_CHANNEL=chrome`。用 `PREVIEW_EVIDENCE_DIR` 指定外部目录，默认输出至 dist/preview-evidence。查看 receipt.json 和当次子目录中的手机、平板和桌面原图。样例检查仅覆盖随包预览，业务页面需另行实测。
 
 ## 扩展契约
 
-新增技能时应使用 `ui-design-` 前缀，声明触发条件、权限边界和失败处理，通过 MCP 或固定工具执行，并在变更后回读核验。
+新增技能时应使用 `ui-design-` 前缀，声明触发条件、权限边界和失败处理，先在 design-skills 发布，再更新 skills.lock.json 并校验完整快照。
 
 ## 重试、幂等与恢复
 
@@ -119,8 +65,10 @@ codex plugin add ui-design@full-stack-plugins
 ## 开发与验证
 
 ```bash
-node --test
-python3 -m pytest
+python3 scripts/check_snapshot.py
+python3 -m unittest discover -s tests
+python3 -m unittest discover -s skills/ui-design-harness/tests
+python3 scripts/package_plugin.py
 ```
 
 ## 打包与发布
@@ -146,7 +94,7 @@ python3 -m pytest
 ui-design-plugin/
 ├── .zcode-plugin/      # ZCode 清单
 ├── .codex-plugin/      # Codex 清单
-├── skills/             # 11 个技能
+├── skills/             # 12 个技能
 ├── docs/               # 架构与验证记录
 └── assets/             # 图标与静态资源
 ```

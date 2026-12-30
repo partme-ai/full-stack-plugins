@@ -2,70 +2,20 @@
 
 > Feature contracts, pages, themes, previews and visual review
 
-**Version**: 0.2.0 · **License**: Apache-2.0 · **Skills**: 11
+**Version**: 0.3.0 · **License**: Apache-2.0 · **Skills**: 12
 
 [简体中文](README.md) · [Install](#installation) · [Quick start](#quick-start) · [Project layout](#project-layout)
 
-## Positioning
+## Skill routing
 
-Complete frontend design packages from login to feature pages: navigation, page contracts, themes, previews and visual review.
+Start with `ui-design-use`. All 12 skills ship from [design-skills v1.16.0](https://github.com/full-stack-skills/design-skills/releases/tag/v1.16.0). Core design work needs no MCP service.
 
-This plugin belongs to the engineering-tools line and is for users who need a real operation on a repository or service with verifiable results.
-
-## At a glance
-
-```text
-repository / service / config / request
-        │
-        ▼
-UI（前端界面设计） skill (inspect → plan → execute → verify)
-        │
-        ├── MCP server
-        └── pinned CLI / API
-        │
-        ▼
-change + evidence + rollback path
-```
-
-## Capabilities and boundaries
-
-| Capability | What it does | Boundary |
-|---|---|---|
-| Inspect | Read current state and configuration | No edits without authorization |
-| Plan | State steps and impact | High-risk actions need explicit confirmation |
-| Execute | Operate through MCP or pinned tools | No bypassing permissions or audit |
-| Verify | Read back results, logs, and state | Exit code 0 is not goal completion |
-| Recover | Keep a rollback path and evidence | No automatic replay when uncertain |
-
-## Architecture and core flow
-
-```text
-Host / agent
-   │  invokes a skill
-   ▼
-skills/ui-design-*  ──►  MCP server / pinned CLI
-                              │
-                              ▼
-                     target system / repository
-                              │
-                              ▼
-                     read back, verify, report
-```
-
-Rules:
-
-1. Inspect read-only, then plan, then execute.
-2. State the target, scope, credentials, and rollback.
-3. Read the real target after execution; do not trust only the exit code.
-4. Stop and report when uncertain; never auto-retry side effects.
-
-## Compatibility
-
-| Item | Status |
+| Task | Skills |
 |---|---|
-| Host | Hosts with MCP support |
-| Runtime | Follow the plugin manifest and actual environment |
-| Platforms | Follow release notes and the target system |
+| Requirements, workflows, navigation and themes | ui-design-spec, ui-design-feature, ui-design-nav, ui-design-theme |
+| Framework detection, DESIGN.md, tokens, responsive checks and repairs | ui-design-system |
+| Interfaces, images, synchronized previews and review | ui-design-visual, ui-design-to-image, ui-design-preview, ui-design-review |
+| Existing designs and resumable workflows | ui-design-continuity, ui-design-harness |
 
 ## Installation
 
@@ -78,19 +28,15 @@ Restart the host and start read-only.
 
 ## Quick start
 
-1. Confirm target, environment, permissions, and impact.
-2. Inspect current state and record a baseline.
-3. Make one bounded change.
-4. Read back target state, logs, and key metrics.
-5. Keep evidence; recover through the rollback path on failure.
+Try “Check the orders list on phones and tablets while preserving our theme.” Read the project rules and inspect the installed framework first. Look up specialist guides in explicit roots, this package and user installations. Report missing guides. Use an absolute project store for resumable Harness work.
 
-## Configuration
+## Preview verification
 
-Configure the MCP endpoint, authentication, and target environment per plugin docs. Never commit tokens, passwords, or private keys.
+Run `node scripts/verify_preview.cjs` with Python Playwright and an available browser. Set `PYTHON_EXECUTABLE`, `BROWSER_EXECUTABLE_PATH` or `VISUAL_TEST_CHANNEL=chrome` as needed. Set `PREVIEW_EVIDENCE_DIR` for external output. The default is dist/preview-evidence. Inspect receipt.json and the phone, tablet and desktop originals in the run directory. Sample checks only cover the bundled React preview. Verify application pages separately.
 
 ## Extension contract
 
-New skills use the `ui-design-` prefix, declare triggers, permission boundaries, and failure handling, operate through MCP or pinned tools, and read back after every change.
+New skills use the `ui-design-` prefix, declare triggers, permission boundaries, and failure handling, and are published in design-skills before vendoring. Update skills.lock.json with the source tag and check the full snapshot.
 
 ## Retry, idempotency, and recovery
 
@@ -119,8 +65,10 @@ Record command, target, time, result, and key metrics; read back real state befo
 ## Development and verification
 
 ```bash
-node --test
-python3 -m pytest
+python3 scripts/check_snapshot.py
+python3 -m unittest discover -s tests
+python3 -m unittest discover -s skills/ui-design-harness/tests
+python3 scripts/package_plugin.py
 ```
 
 ## Packaging and release
@@ -146,7 +94,7 @@ Back up configuration and state; confirm compatibility; reverify connectivity an
 ui-design-plugin/
 ├── .zcode-plugin/      # ZCode manifest
 ├── .codex-plugin/      # Codex manifest
-├── skills/             # 11 skills
+├── skills/             # 12 skills
 ├── docs/               # architecture and verification
 └── assets/             # icons and static assets
 ```

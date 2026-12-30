@@ -1,6 +1,6 @@
 # UI Design Plugin 设计方案
 
-状态：本地设计实现已落地。标准插件包、兼容清单、11 个技能、完整来源快照、CI 配置与验证入口已创建；本地测试结果见 verification.md。尚未执行托管发布、用户客户端安装或真实生图评测，来源已固定到已核实提交，不冒充不可变发布 tag。
+当前版本 0.3.0 随包提供 12 个来源技能，固定在 design-skills v1.16.0。历史实施记录按当时版本保留。
 
 ## 1. 定位与范围
 
@@ -34,9 +34,10 @@
 | ui-design-preview | design-skills | 已有原型的场景/主题/设备对照，不重新制作页面 |
 | ui-design-review | design-skills | 机械、语义和视觉审查；不替代用户批准 |
 | ui-design-harness | design-skills | 运行发现、dispatch、证据、恢复、纠偏与提升 |
+| ui-design-system | 框架与项目规范 | 版本检测、DESIGN.md、令牌、响应式截图和修复复验 |
 | ui-design-use | 已实现的来源技能分发 | 用户入口、能力探测及输出路由；不保存另一份任务状态 |
 
-全部 11 个默认技能在 design-skills 维护，包括 ui-design-use 入口；插件只分发固定版本快照。baoyu 不计入默认必需集合：宿主已安装则按授权使用；发布阶段若决定随包分发，须锁定来源、审查许可证并单独登记，不能宣称当前已包含。
+全部 12 个默认技能在 design-skills 维护，包括 ui-design-use 入口；插件只分发固定版本快照。baoyu 不计入默认必需集合：宿主已安装则按授权使用；发布阶段若决定随包分发，须锁定来源、审查许可证并单独登记，不能宣称当前已包含。
 
 ## 4. 架构
 
@@ -157,7 +158,8 @@ flowchart LR
 ```text
 ui-design-plugin/
   plugin.json                         portable manifest
-  skills/                             10 locked design-skills snapshots
+  skills/                             12 locked design-skills snapshots
+    ui-design-system/                 framework and responsive verification
     ui-design-use/                    source-managed entry
   skills.lock.json                    real immutable refs/SHAs/digests
   plugin-local-skills.json             empty local exception inventory

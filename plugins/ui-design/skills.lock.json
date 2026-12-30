@@ -4,7 +4,7 @@
     {
       "package": "design-skills",
       "repo": "https://github.com/full-stack-skills/design-skills.git",
-      "ref": "v1.15.3",
+      "ref": "v1.16.0",
       "skills": [
         "ui-design-continuity",
         "ui-design-feature",
@@ -13,25 +13,27 @@
         "ui-design-preview",
         "ui-design-review",
         "ui-design-spec",
+        "ui-design-system",
         "ui-design-theme",
         "ui-design-to-image",
         "ui-design-use",
         "ui-design-visual"
       ],
       "dest": "skills/",
-      "sha": "5183e6b6ee92bc8f0f6bdbe594bd63d6c550d9a5",
+      "sha": "8cfc463392f9e69cc1a378cb70d3fcadff63df8f",
       "sha256": {
-        "ui-design-continuity": "52294370cbc38343c61239524dfcf6a2abff4eaacffb8ec3c9ab5c5f829c8e72",
-        "ui-design-feature": "2d6016132a2358432b67379583b771032e1fb4a2aaa61f2b6208f648a6761da1",
-        "ui-design-harness": "65869e947ac30395e00bae327dcf9a4e2db3dc46cdc7477da4fafee67d8d328a",
-        "ui-design-nav": "b3e73bb3b05283e55f7ce469cd17394a5e98282c1a60d32c45f6cf6ca657fdee",
-        "ui-design-preview": "aa717cd720186ca5de13d9b0c696232b3c67be390ec950d55fb0aa4b43e791e6",
-        "ui-design-review": "f92c25f0ad09cd0d13257b10a13204a291522d035da0f4b93500bcdfb82cd9fc",
-        "ui-design-spec": "a2c7249e1a439f8ff6c8bdcd9a9ef3d72004cb5f60229a5161589bf5f974beac",
-        "ui-design-theme": "153be2e21cdc0f444a66870e11ed2bac8c62dc00d9c4d4d584858ae616398edc",
-        "ui-design-to-image": "4ff6f0ae8c1d8355bdd293b29c828fb48218586d9871e6d7299dda828b129faa",
-        "ui-design-use": "2b0237da082e0415ca349432b5547d4da677aded492d9970e2409a461538c11a",
-        "ui-design-visual": "10eddd04c9a4987580f734eb487cbdda96d0c6a3438ce8ade81a4bf9515b9083"
+        "ui-design-continuity": "8035c59f51715a54d463e1040d08d08afa5b5e446075cc9b685031c1f1cde388",
+        "ui-design-feature": "88e3ba7e41324cd65976fdb28e92014ed2cbe407610199f174a4cbf81478796f",
+        "ui-design-harness": "4b1e00242edfb6f826a9a90cbca8f8b48aeec6fa9646981499d9b751abb42f13",
+        "ui-design-nav": "2f83ab0c49ed3a81d2bbdc28a300757f1a0db3a0efb0815e0b109758ad64f1a6",
+        "ui-design-preview": "fe49fced1b2e6ea5716695d61bdc8a2c606e3d0b178eb2bbe58b4e291955a51e",
+        "ui-design-review": "7f922883175d39fd6767f6786b8d27d32d9ecf4655b667ee7fed496e4aa99e0b",
+        "ui-design-spec": "4a0d1cdfc0e55dffd6433dfff9c5b869b179487893ae88503cac3a765afe2527",
+        "ui-design-system": "3bef75c4c55efcfc83961040384759c8708f67ef68ce4c5e1b2de6fcde8ee4d5",
+        "ui-design-theme": "a13b842b7a2572004b2504e10ca404b80b3be9ae7387198f542abe7940cd7037",
+        "ui-design-to-image": "6bd86ec9200d488d350ce9d4c3d4c1092cbee78b1b684573be285a5e1d2138e6",
+        "ui-design-use": "aa695915aad4c9c137d411bab7f15baaacfa4b4524eca7df90e60d12376b620f",
+        "ui-design-visual": "7cdceeb4fc040df01c9b1ae76497fb796b3c4a08c3cf9ca15975dec08494f898"
       }
     }
   ]

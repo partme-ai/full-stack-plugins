@@ -77,8 +77,8 @@
     {
       "id": "ui-design",
       "displayName": "UI（前端界面设计）",
-      "icon": "https://cdn.jsdelivr.net/gh/full-stack-plugins/ui-design-plugin@v0.2.3/assets/logo.png",
-      "source": "https://github.com/full-stack-plugins/ui-design-plugin/releases/tag/v0.2.3"
+      "icon": "https://cdn.jsdelivr.net/gh/full-stack-plugins/ui-design-plugin@v0.3.0/assets/logo.png",
+      "source": "https://github.com/full-stack-plugins/ui-design-plugin/releases/tag/v0.3.0"
     }
   ]
 }

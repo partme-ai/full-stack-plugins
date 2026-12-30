@@ -1,5 +1,9 @@
 # Local verification record
 
+## v0.3.0
+
+The source tag v1.16.0 resolves to 8cfc463392f9e69cc1a378cb70d3fcadff63df8f. Online vendor comparison, local snapshots, portable manifest checks, Markdown links, 13 plugin tests and 128 Harness tests passed. The React preview ran through the Node entry with Python Playwright and Chrome. All 56 scene/theme combinations passed, including interaction checks for synchronization, isolation and independent mode. The 390×884, 768×1024 and 1280×1024 standalone images were inspected. No failed resources or page errors were recorded. Scope is the bundled example. Host selection and permission tests are excluded.
+
 ## v0.1.2 entry-description correction (2026-10-06)
 
 The callable entry remains `ui-design-use`; `ui-design` remains the plugin ID. Updated skill frontmatter, host skill metadata, plugin descriptions/default prompts and bilingual invocation examples all identify that distinction. The skills snapshot comes from published design-skills v1.15.3 / 5183e6b6ee92bc8f0f6bdbe594bd63d6c550d9a5. No installed cache was edited and no alias skill was introduced.

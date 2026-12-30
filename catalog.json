@@ -404,7 +404,7 @@
       "displayName": "UI（前端界面设计）",
       "repository": "full-stack-plugins/ui-design-plugin",
       "localDirectory": "ui-design-plugin",
-      "version": "0.2.3",
+      "version": "0.3.0",
       "description": "从登录到功能页的完整设计包：导航、页面契约、主题、可运行预览和视觉评审。",
       "shortDescription": "从登录到功能页的完整设计包：导航、页面契约、主题、可运行预览和视觉评审。",
       "category": "Design Tools",

@@ -321,11 +321,11 @@
       "source": {
         "source": "github",
         "repo": "full-stack-plugins/ui-design-plugin",
-        "ref": "v0.2.3"
+        "ref": "v0.3.0"
       },
       "displayName": "UI（前端界面设计）",
       "description": "从登录到功能页的完整设计包：导航、页面契约、主题、可运行预览和视觉评审。",
-      "version": "0.2.3",
+      "version": "0.3.0",
       "category": "Design Tools",
       "line": "full-stack",
       "componentTypes": [
@@ -338,7 +338,7 @@
         "imagegen",
         "agent-skills"
       ],
-      "icon": "https://cdn.jsdelivr.net/gh/full-stack-plugins/ui-design-plugin@v0.2.3/assets/logo.png",
+      "icon": "https://cdn.jsdelivr.net/gh/full-stack-plugins/ui-design-plugin@v0.3.0/assets/logo.png",
       "strict": true
     }
   ]
