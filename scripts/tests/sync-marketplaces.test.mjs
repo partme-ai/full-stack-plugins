@@ -7,6 +7,16 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+
+test('Codex 市场显示全栈开发工具双语名称并保持订阅 ID', () => {
+  const read = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+  const catalog = read('catalog.json');
+  const market = read('.agents/plugins/marketplace.json');
+  assert.equal(market.name, 'full-stack-plugins');
+  assert.equal(catalog.displayName, 'Full Stack Plugins（全栈开发工具）');
+  assert.equal(market.interface?.displayName, catalog.displayName);
+});
+
 function fixture() {
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'market fixture '));
   const market = path.join(temporary, 'full-stack-plugins');
